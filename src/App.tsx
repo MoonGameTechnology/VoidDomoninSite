@@ -79,6 +79,7 @@ function Nav({ t, locale, onLocale }: { t: SiteContent; locale: Locale; onLocale
       </a>
       <nav className="nav-links">
         <a href="#features">{HORIZON[locale].about}</a>
+        <a href="#screenshots">{GALLERY[locale].nav}</a>
         <a href="#factions">{t.nav.factions}</a>
         <LangMenu locale={locale} onSelect={onLocale} />
       </nav>
@@ -87,9 +88,9 @@ function Nav({ t, locale, onLocale }: { t: SiteContent; locale: Locale; onLocale
 }
 
 const HORIZON = {
-  ru: { tagline: ['Одна галактика.', 'Тысячи решений.'], about: 'Об игре', download: 'Скачать альфу', note: 'Android · Тестовый режим с ботами.', story: 'Война начинается задолго до первого выстрела.', detail: 'Развивайте колонии. Меняйте баланс сил.' },
-  en: { tagline: ['One galaxy.', 'A thousand decisions.'], about: 'About the game', download: 'Download alpha', note: 'Android · Test mode against bots.', story: 'War begins long before the first shot.', detail: 'Develop colonies. Shift the balance of power.' },
-  zh: { tagline: ['一座银河。', '无数种选择。'], about: '了解游戏', download: '下载试玩版', note: 'Android · 对战机器人测试模式', story: '战争早在第一声炮响前就已开始。', detail: '发展殖民地。改变力量的平衡。' },
+  ru: { tagline: ['Одна галактика.', 'Тысячи решений.'], about: 'Об игре', download: 'Скачать APK', note: 'Браузер и Android · Онлайн на нашем сервере.', story: 'Война начинается задолго до первого выстрела.', detail: 'Развивайте колонии. Меняйте баланс сил.' },
+  en: { tagline: ['One galaxy.', 'A thousand decisions.'], about: 'About the game', download: 'Download APK', note: 'Browser and Android · Online on our server.', story: 'War begins long before the first shot.', detail: 'Develop colonies. Shift the balance of power.' },
+  zh: { tagline: ['一座银河。', '无数种选择。'], about: '了解游戏', download: '下载 APK', note: '浏览器与 Android · 在线服务器', story: '战争早在第一声炮响前就已开始。', detail: '发展殖民地。改变力量的平衡。' },
 };
 
 const BRIDGE = {
@@ -232,10 +233,11 @@ function Hero({ t, locale }: { t: SiteContent; locale: Locale }) {
           </div>
           <p className="hero-tagline">{copy.tagline.map(line => <span key={line}>{line}</span>)}</p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href={GAME.apkUrl}>{copy.download}<ArrowDown size={20} aria-hidden /></a>
+            <a className="btn btn-primary" href={GAME.apkUrl}>{t.hero.download}<ArrowDown size={20} aria-hidden /></a>
             <a className="btn btn-ghost" href={GAME.browserUrl} target="_blank" rel="noopener noreferrer">{t.hero.browser}<Globe size={22} aria-hidden /></a>
           </div>
-          <p className="hero-note">{copy.note}</p>
+          <p className="hero-note">{t.hero.modeNote}</p>
+          <p className="hero-description">{t.hero.intro}</p>
           <div className="bridge-bottomline"><span className="bridge-alpha">{bridge.alpha}</span><span className="bridge-mark" aria-hidden="true">///</span><span aria-hidden="true">MMO / RTS</span></div>
         </div>
         <BridgeInstruments />
@@ -250,6 +252,46 @@ function Hero({ t, locale }: { t: SiteContent; locale: Locale }) {
       </section>
       <div className="story-strip"><p>{copy.story}</p><span>{copy.detail}</span></div>
     </>
+  );
+}
+
+const GALLERY = {
+  ru: { nav: 'Скриншоты', kicker: 'Внутри игры', title: 'Космос с места командира',
+    note: 'Реальные снимки тестовых сборок: карта, приказы флоту и мобильный интерфейс. Интерфейс текущей версии может отличаться. Нажмите на снимок, чтобы открыть его целиком.',
+    captions: ['Галактическая карта: миры, маршруты и границы секторов', 'Управление флотом: курс, атака, высадка и состав кораблей', 'Мобильный интерфейс: карта и управление на телефоне'] },
+  en: { nav: 'Screenshots', kicker: 'Inside the game', title: 'Space from the commander’s seat',
+    note: 'Real captures of test builds: the map, fleet orders and mobile interface. The current version may look different. Select an image to open it at full size.',
+    captions: ['Galaxy map: worlds, routes and sector borders', 'Fleet controls: movement, attacks, landing and ship composition', 'Mobile interface: the map and controls on a phone'] },
+  zh: { nav: '截图', kicker: '游戏画面', title: '从指挥官的视角看宇宙',
+    note: '测试版本的真实截图：地图、舰队指令和手机界面。当前版本的界面可能有所不同。点击图片查看完整尺寸。',
+    captions: ['银河地图：星球、航线与区域边界', '舰队操作：移动、攻击、登陆与舰船编成', '手机界面：地图与操作控件'] },
+};
+const screenshots = [
+  { file: 'galaxy-map.jpg', width: 1400, height: 960 },
+  { file: 'fleet-orders.jpg', width: 1400, height: 960 },
+  { file: 'mobile-map.jpg', width: 414, height: 896 },
+];
+function Screenshots({ locale }: { locale: Locale }) {
+  const copy = GALLERY[locale];
+  return (
+    <section className="section screenshots" id="screenshots" aria-labelledby="screenshots-title">
+      <div className="section-head">
+        <p className="kicker">{copy.kicker}</p>
+        <h2 id="screenshots-title">{copy.title}</h2>
+        <p className="section-sub">{copy.note}</p>
+      </div>
+      <div className="screenshot-grid">
+        {screenshots.map((shot, index) => (
+          <figure className="screenshot-card" key={shot.file}>
+            <a href={asset('screenshots/' + shot.file)} target="_blank" rel="noopener noreferrer">
+              <img src={asset('screenshots/' + shot.file)} alt={copy.captions[index]}
+                width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+            </a>
+            <figcaption><span aria-hidden="true">0{index + 1}</span>{copy.captions[index]}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -387,6 +429,7 @@ export default function App() {
         <Hero t={t} locale={locale} />
         <Stats t={t} />
         <Features t={t} />
+        <Screenshots locale={locale} />
         <Factions t={t} />
         <CTA t={t} />
       </main>

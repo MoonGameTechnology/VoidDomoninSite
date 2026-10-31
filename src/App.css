@@ -337,3 +337,23 @@ a:focus-visible,
 .nav-cta:focus-visible {
   border-radius: 999px;
 }
+
+/* Game captures are served with the site, including GitHub Pages subpaths. */
+.hero-description { max-width: 680px; margin: 18px auto 0; padding: 0 20px; color: var(--dim); font-size: clamp(13px, 1.2vw, 16px); line-height: 1.7; }
+.screenshots { scroll-margin-top: 90px; }
+.screenshot-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+.screenshot-card { margin: 0; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #061017; }
+.screenshot-card:first-child { grid-column: 1 / -1; }
+.screenshot-card a { display: block; background: #030b10; }
+.screenshot-card img { display: block; width: 100%; height: 420px; object-fit: contain; }
+.screenshot-card:first-child img { height: auto; }
+.screenshot-card a:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.screenshot-card figcaption { display: flex; align-items: baseline; gap: 14px; padding: 20px; color: var(--ink); font-size: 14px; line-height: 1.6; }
+.screenshot-card figcaption span { color: var(--cyan); font-family: var(--mono); }
+@media (max-width: 700px) {
+  .screenshot-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .screenshot-card img { height: auto; max-height: 560px; }
+  .screenshot-card figcaption { padding: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links > a[href="#factions"] { display: none; }
+}
