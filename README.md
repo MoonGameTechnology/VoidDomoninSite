@@ -37,15 +37,24 @@ docs/state.md, docs/readiness.md, data/factions.json, mobile/README.md.
 
 ## Скриншоты
 
-Галерея хранит реальные снимки тестовых сборок из MoonGame, без внешнего хотлинкинга:
-- public/screenshots/galaxy-map.jpg ← docs/previews/holographic-vector-map.jpg
-- public/screenshots/fleet-orders.jpg ← docs/previews/holographic-fleet-window.jpg
-- public/screenshots/mobile-map.jpg ← docs/previews/holographic-phone.jpg
+Галерея хранит снимки актуального игрового клиента Galactic War, снятые
+2026-10-31 с английским интерфейсом в Chromium:
 
-Источник: коммит 8dbd1fb9ff55b5927c92ec4d55dc9d5db17cc241.
-Это существующие снимки интерфейса, а не новая съёмка текущего production-сервера;
-эта оговорка показана в галерее. Изображения открываются целиком по нажатию,
-имеют локализованные подписи, alt, размеры и loading="lazy".
+- public/screenshots/galaxy-map-en-2026-10-31.jpg — карта, 2160×1620.
+- public/screenshots/fleet-orders-en-2026-10-31.jpg — приказы флоту и состав, 2160×1620.
+- public/screenshots/mobile-map-en-2026-10-31.jpg — телефон, 828×1792.
+
+Источник клиента: MoonGameTechnology/MoonGame, коммит
+8dbd1fb9ff55b5927c92ec4d55dc9d5db17cc241. Готовый player HTML взят из
+подписанного образа, работающего на игровом сервере на момент съёмки. Кадры сняты
+в отдельной локальной учебной партии через обычный интерфейс; видимость карты
+определяется игровым туманом войны. Desktop viewport — 1440×1080 при DPR 1.5,
+телефон — 414×896 при DPR 2. Панель флота перемещена штатным перетаскиванием.
+
+Язык самих изображений — английский при любом языке сайта. Подписи и alt остаются
+локализованными. Имена файлов содержат дату съёмки, чтобы новая версия галереи
+получала новые URL изображений. Изображения открываются целиком по нажатию,
+имеют явные размеры и loading="lazy".
 
 ## Доступность
 

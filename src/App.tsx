@@ -257,19 +257,19 @@ function Hero({ t, locale }: { t: SiteContent; locale: Locale }) {
 
 const GALLERY = {
   ru: { nav: 'Скриншоты', kicker: 'Внутри игры', title: 'Космос с места командира',
-    note: 'Реальные снимки тестовых сборок: карта, приказы флоту и мобильный интерфейс. Интерфейс текущей версии может отличаться. Нажмите на снимок, чтобы открыть его целиком.',
-    captions: ['Галактическая карта: миры, маршруты и границы секторов', 'Управление флотом: курс, атака, высадка и состав кораблей', 'Мобильный интерфейс: карта и управление на телефоне'] },
+    note: 'Скриншоты игрового клиента Galactic War с интерфейсом на английском: карта, приказы флоту и управление на телефоне. Нажмите на снимок, чтобы открыть его целиком.',
+    captions: ['Галактическая карта: миры, маршруты и границы секторов', 'Приказы флоту и состав кораблей', 'Мобильный интерфейс: карта и управление на телефоне'] },
   en: { nav: 'Screenshots', kicker: 'Inside the game', title: 'Space from the commander’s seat',
-    note: 'Real captures of test builds: the map, fleet orders and mobile interface. The current version may look different. Select an image to open it at full size.',
-    captions: ['Galaxy map: worlds, routes and sector borders', 'Fleet controls: movement, attacks, landing and ship composition', 'Mobile interface: the map and controls on a phone'] },
+    note: 'Galactic War screenshots with the interface in English: the map, fleet orders and phone controls. Select an image to view it at full size.',
+    captions: ['Galaxy map: worlds, routes and sector borders', 'Fleet orders and ship composition', 'Mobile interface: the map and controls on a phone'] },
   zh: { nav: '截图', kicker: '游戏画面', title: '从指挥官的视角看宇宙',
-    note: '测试版本的真实截图：地图、舰队指令和手机界面。当前版本的界面可能有所不同。点击图片查看完整尺寸。',
-    captions: ['银河地图：星球、航线与区域边界', '舰队操作：移动、攻击、登陆与舰船编成', '手机界面：地图与操作控件'] },
+    note: '《Galactic War》的英文界面实机截图：星图、舰队指令和手机操作。点击图片查看完整尺寸。',
+    captions: ['银河地图：星球、航线与区域边界', '舰队指令与舰船编成', '手机界面：地图与操作控件'] },
 };
 const screenshots = [
-  { file: 'galaxy-map.jpg', width: 1400, height: 960 },
-  { file: 'fleet-orders.jpg', width: 1400, height: 960 },
-  { file: 'mobile-map.jpg', width: 414, height: 896 },
+  { file: 'galaxy-map-en-2026-10-31.jpg', width: 2160, height: 1620 },
+  { file: 'fleet-orders-en-2026-10-31.jpg', width: 2160, height: 1620 },
+  { file: 'mobile-map-en-2026-10-31.jpg', width: 828, height: 1792 },
 ];
 function Screenshots({ locale }: { locale: Locale }) {
   const copy = GALLERY[locale];
