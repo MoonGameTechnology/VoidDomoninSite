@@ -3,7 +3,7 @@ export type Locale = 'ru' | 'en' | 'zh';
 export const GAME = {
   name: 'Void Dominion',
   apkUrl:
-    'https://github.com/Moonwuk/Nygame/releases/download/alpha/void-dominion-alpha.apk',
+    'https://77-221-140-87.sslip.io/downloads/android/alpha/latest.apk',
   browserUrl: 'https://moongametechnology.github.io/MoonGame/',
 };
 
