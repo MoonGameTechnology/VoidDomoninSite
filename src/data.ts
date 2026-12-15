@@ -8,7 +8,6 @@ export const GAME = {
 };
 
 export interface Feature {
-  icon: string;
   title: string;
   text: string;
 }
@@ -24,14 +23,6 @@ export interface Stat {
   label: string;
 }
 
-export interface UpcomingLink {
-  icon: string;
-  title: string;
-  text: string;
-  /** Появится URL — блок автоматически станет ссылкой. */
-  href?: string;
-}
-
 export interface SectionHead {
   kicker: string;
   h2: string;
@@ -40,21 +31,22 @@ export interface SectionHead {
 
 export interface SiteContent {
   meta: { title: string; description: string };
-  nav: { features: string; factions: string; play: string };
+  nav: { features: string; factions: string; screenshots: string; language: string; menu: string };
   hero: {
-    eyebrow: string;
-    intro: string;
+    scenes: { name: string; title: string }[];
+    previous: string;
+    next: string;
+    label: string;
     download: string;
     browser: string;
     apkNote: string;
     modeNote: string;
   };
-  soonBadge: string;
   stats: Stat[];
   features: { head: SectionHead; items: Feature[] };
   factions: { head: SectionHead; items: Faction[] };
-  cta: { h2: string; text: string; download: string };
-  upcoming: UpcomingLink[];
+  gallery: SectionHead & { captions: string[] };
+  cta: { h2: string; text: string };
   footer: { copyright: string; soon: string };
 }
 
@@ -67,17 +59,33 @@ export const CONTENT: Record<Locale, SiteContent> = {
     "nav": {
       "features": "Об игре",
       "factions": "Фракции",
-      "play": "Играть"
+      "menu": "Меню",
+      "language": "Язык",
+      "screenshots": "Скриншоты"
     },
     "hero": {
-      "eyebrow": "Стратегия реального времени · Альфа",
-      "intro": "От первого мира до галактической державы. Стройте экономику, исследуйте технологии, собирайте флоты и договаривайтесь с другими командирами. Откройте игру в браузере или продолжите на Android.",
-      "download": "Скачать APK для Android",
+      "scenes": [
+        {
+          "name": "Карта",
+          "title": "Космическая стратегия в реальном времени"
+        },
+        {
+          "name": "Флот",
+          "title": "Соберите флот и высадите десант"
+        },
+        {
+          "name": "Дипломатия",
+          "title": "Договаривайтесь о проходе и торговле"
+        }
+      ],
+      "previous": "Предыдущая сцена",
+      "next": "Следующая сцена",
+      "label": "Сцены игры",
       "browser": "Играть в браузере",
-      "apkNote": "APK скачивается с нашего сервера. Откройте файл и подтвердите установку в Android.",
-      "modeNote": "Браузер и Android · Сетевые партии на нашем сервере"
+      "download": "Скачать APK",
+      "modeNote": "Одна партия на ПК и телефоне",
+      "apkNote": "APK скачивается с нашего сервера. Откройте файл и подтвердите установку в Android."
     },
-    "soonBadge": "В разработке",
     "stats": [
       {
         "value": "2–50",
@@ -104,32 +112,26 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       "items": [
         {
-          "icon": "🛰",
           "title": "Флоты и захват миров",
           "text": "Разведывайте карту, стройте корабли, оснащайте их модулями и перевозите десант. Сражайтесь на орбите и высаживайте войска на поверхность."
         },
         {
-          "icon": "⛏",
           "title": "Экономика и исследования",
           "text": "Добывайте ресурсы, развивайте колонии и открывайте технологии. Выбирайте, куда вложить запасы: в производство, новый флот или следующий научный прорыв."
         },
         {
-          "icon": "🔬",
           "title": "Командир и герои",
           "text": "Развивайте командира между партиями, получайте медали и используйте способности героев. Подбирайте оснащение под свою стратегию."
         },
         {
-          "icon": "🤝",
           "title": "Дипломатия и корпорации",
           "text": "Заключайте союзы, объединяйтесь в коалиции и ведите разведку. В главном хабе доступны корпорации, общение и новости."
         },
         {
-          "icon": "🌐",
           "title": "Galactic War",
           "text": "Сетевые партии на нашем сервере: дуэли, командные карты и FFA на 4, 20 или 50 мест. Мир развивается в реальном времени; список доступных партий находится в игре."
         },
         {
-          "icon": "🛡",
           "title": "Sector Zero",
           "text": "Отдельная PvE-кампания из шести глав против Роя. Выполняйте задачи сценариев, отражайте волны и развивайте собственный прогресс кампании."
         }
@@ -143,55 +145,44 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       "items": [
         {
-          "name": "Azure Compact",
+          "name": "Лазурный пакт",
           "color": "#35d6e6",
           "passive": "+12% производства"
         },
         {
-          "name": "Crimson Hegemony",
+          "name": "Багровая гегемония",
           "color": "#ff5a4d",
           "passive": "+10% урона"
         },
         {
-          "name": "Amber Concord",
+          "name": "Янтарное согласие",
           "color": "#ffb43a",
           "passive": "+5% скорости флотов"
         },
         {
-          "name": "Violet Ascendancy",
+          "name": "Пурпурное владычество",
           "color": "#b48cff",
           "passive": "+5% производства и +5% урона"
         }
       ]
     },
     "cta": {
-      "h2": "Займите место на галактической карте.",
-      "text": "Откройте игровой сервер в браузере без установки или скачайте клиент для Android. Это альфа: доступные партии и режимы смотрите в игре.",
-      "download": "Скачать APK для Android"
+      "h2": "Начните партию",
+      "text": "Играйте в браузере или установите Averion на Android. Войдите в тот же аккаунт, чтобы продолжить партию на другом устройстве."
     },
-    "upcoming": [
-      {
-        "icon": "🌐",
-        "title": "Играть в браузере",
-        "text": "Открыть игру на нашем сервере.",
-        "href": GAME.browserUrl
-      },
-      {
-        "icon": "💬",
-        "title": "Скриншоты игры",
-        "text": "Карта, управление флотом и интерфейс на телефоне.",
-        "href": "#screenshots"
-      },
-      {
-        "icon": "🛒",
-        "title": "Android APK",
-        "text": "Прямая загрузка актуального игрового клиента.",
-        "href": GAME.apkUrl
-      }
-    ],
     "footer": {
       "copyright": "© 2026 Averion · Браузер и Android",
       "soon": "Альфа · Игра развивается"
+    },
+    "gallery": {
+      "kicker": "Внутри игры",
+      "h2": "Скриншоты Averion",
+      "sub": "Игровая карта и управление флотом на ПК и телефоне. Нажмите на снимок, чтобы рассмотреть детали.",
+      "captions": [
+        "Карта галактики",
+        "Приказы флоту",
+        "Карта на телефоне"
+      ]
     }
   },
   "en": {
@@ -202,17 +193,33 @@ export const CONTENT: Record<Locale, SiteContent> = {
     "nav": {
       "features": "About",
       "factions": "Factions",
-      "play": "Play"
+      "menu": "Menu",
+      "language": "Language",
+      "screenshots": "Screenshots"
     },
     "hero": {
-      "eyebrow": "Real-time strategy · Alpha",
-      "intro": "From your first world to a galactic empire. Build an economy, research technology, assemble fleets and negotiate with other commanders. Open the game in your browser or play on Android.",
-      "download": "Download Android APK",
+      "scenes": [
+        {
+          "name": "Map",
+          "title": "Real-time space strategy"
+        },
+        {
+          "name": "Fleet",
+          "title": "Build a fleet and land your troops"
+        },
+        {
+          "name": "Diplomacy",
+          "title": "Negotiate passage and trade agreements"
+        }
+      ],
+      "previous": "Previous scene",
+      "next": "Next scene",
+      "label": "Game scenes",
       "browser": "Play in browser",
-      "apkNote": "The APK downloads from our server. Open the file and confirm installation in Android.",
-      "modeNote": "Browser and Android · Online matches on our server"
+      "download": "Download APK",
+      "modeNote": "One match on desktop and mobile",
+      "apkNote": "The APK downloads from our server. Open the file and confirm installation in Android."
     },
-    "soonBadge": "In development",
     "stats": [
       {
         "value": "2–50",
@@ -239,32 +246,26 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       "items": [
         {
-          "icon": "🛰",
           "title": "Fleets and conquest",
           "text": "Scout the map, build ships, fit modules and transport landing forces. Fight in orbit and deploy troops to capture the surface."
         },
         {
-          "icon": "⛏",
           "title": "Economy and research",
           "text": "Gather resources, develop colonies and unlock technologies. Choose where to invest your reserves: production, a new fleet or the next scientific breakthrough."
         },
         {
-          "icon": "🔬",
           "title": "Commanders and heroes",
           "text": "Develop your commander between matches, earn medals and use hero abilities. Choose equipment to support your strategy."
         },
         {
-          "icon": "🤝",
           "title": "Diplomacy and corporations",
           "text": "Forge alliances, form coalitions and gather intelligence. Access corporations, conversations and news from the main hub."
         },
         {
-          "icon": "🌐",
           "title": "Galactic War",
           "text": "Online matches on our server: duels, team maps and free-for-all maps with 4, 20 or 50 seats. Worlds advance in real time; find available matches inside the game."
         },
         {
-          "icon": "🛡",
           "title": "Sector Zero",
           "text": "A separate six-chapter PvE campaign against the Swarm. Complete scenario objectives, withstand waves and build your campaign progress."
         }
@@ -300,33 +301,22 @@ export const CONTENT: Record<Locale, SiteContent> = {
       ]
     },
     "cta": {
-      "h2": "Take your place on the galactic map.",
-      "text": "Open the game server in your browser without installing, or download the Android client. This is an alpha; check the game for available matches and modes.",
-      "download": "Download Android APK"
+      "h2": "Start a match",
+      "text": "Play in your browser or install Averion on Android. Sign in with the same account to continue your match on another device."
     },
-    "upcoming": [
-      {
-        "icon": "🌐",
-        "title": "Play in browser",
-        "text": "Open the game on our server.",
-        "href": GAME.browserUrl
-      },
-      {
-        "icon": "💬",
-        "title": "Game screenshots",
-        "text": "The map, fleet controls and phone interface.",
-        "href": "#screenshots"
-      },
-      {
-        "icon": "🛒",
-        "title": "Android APK",
-        "text": "Download the current player client directly.",
-        "href": GAME.apkUrl
-      }
-    ],
     "footer": {
       "copyright": "© 2026 Averion · Browser and Android",
       "soon": "Alpha · In active development"
+    },
+    "gallery": {
+      "kicker": "Inside the game",
+      "h2": "Averion screenshots",
+      "sub": "Explore the galaxy map and fleet controls on desktop and mobile. Select a screenshot to see it at full size.",
+      "captions": [
+        "Galaxy map",
+        "Fleet orders",
+        "Mobile map"
+      ]
     }
   },
   "zh": {
@@ -337,17 +327,33 @@ export const CONTENT: Record<Locale, SiteContent> = {
     "nav": {
       "features": "关于游戏",
       "factions": "阵营",
-      "play": "开始游戏"
+      "menu": "菜单",
+      "language": "语言",
+      "screenshots": "游戏截图"
     },
     "hero": {
-      "eyebrow": "实时战略 · Alpha",
-      "intro": "从第一颗星球到银河帝国。发展经济、研究科技、组建舰队，与其他指挥官展开外交。在浏览器中打开游戏，或在 Android 上游玩。",
-      "download": "下载 Android APK",
+      "scenes": [
+        {
+          "name": "星图",
+          "title": "太空实时战略游戏"
+        },
+        {
+          "name": "舰队",
+          "title": "组建舰队，派遣地面部队登陆"
+        },
+        {
+          "name": "外交",
+          "title": "协商通行权和贸易协议"
+        }
+      ],
+      "previous": "上一幕",
+      "next": "下一幕",
+      "label": "游戏场景",
       "browser": "在浏览器中游玩",
-      "apkNote": "APK 从我们的服务器直接下载。打开文件并在 Android 中确认安装。",
-      "modeNote": "浏览器与 Android · 在我们的服务器上进行在线对战"
+      "download": "下载 APK",
+      "modeNote": "电脑与手机随时接续同一场对局",
+      "apkNote": "APK 从我们的服务器直接下载。打开文件并在 Android 中确认安装。"
     },
-    "soonBadge": "开发中",
     "stats": [
       {
         "value": "2–50",
@@ -374,32 +380,26 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       "items": [
         {
-          "icon": "🛰",
           "title": "舰队与征服",
           "text": "侦察地图、建造舰船、安装模块并运输登陆部队。在轨道上作战，再派遣地面部队夺取星球。"
         },
         {
-          "icon": "⛏",
           "title": "经济与科研",
           "text": "收集资源、发展殖民地、解锁科技。决定将储备投入生产、新舰队还是下一项科研突破。"
         },
         {
-          "icon": "🔬",
           "title": "指挥官与英雄",
           "text": "在比赛之间培养指挥官、赢取勋章并使用英雄技能。选择适合自身战略的装备。"
         },
         {
-          "icon": "🤝",
           "title": "外交与军团",
           "text": "建立联盟、组建联合阵营、收集情报。在主界面中访问军团、交流和新闻。"
         },
         {
-          "icon": "🌐",
           "title": "Galactic War",
           "text": "在我们的服务器上参加在线对战：决斗、团队地图，以及 4、20 或 50 席位的混战地图。世界实时发展；可加入的比赛请在游戏内查看。"
         },
         {
-          "icon": "🛡",
           "title": "Sector Zero",
           "text": "对抗虫群的独立六章 PvE 战役。完成场景目标、抵御进攻波次，推进自己的战役进度。"
         }
@@ -413,55 +413,44 @@ export const CONTENT: Record<Locale, SiteContent> = {
       },
       "items": [
         {
-          "name": "Azure Compact",
+          "name": "蔚蓝协定",
           "color": "#35d6e6",
           "passive": "+12% 生产"
         },
         {
-          "name": "Crimson Hegemony",
+          "name": "绯红霸权",
           "color": "#ff5a4d",
           "passive": "+10% 伤害"
         },
         {
-          "name": "Amber Concord",
+          "name": "琥珀协定",
           "color": "#ffb43a",
           "passive": "+5% 舰队速度"
         },
         {
-          "name": "Violet Ascendancy",
+          "name": "紫辉王朝",
           "color": "#b48cff",
           "passive": "+5% 生产与 +5% 伤害"
         }
       ]
     },
     "cta": {
-      "h2": "在银河地图上占据一席之地。",
-      "text": "无需安装即可在浏览器中打开游戏服务器，也可下载 Android 客户端。游戏处于 Alpha 阶段；可用比赛与模式请在游戏内查看。",
-      "download": "下载 Android APK"
+      "h2": "开始对局",
+      "text": "在浏览器中游玩或在 Android 上安装 Averion。登录同一账号，即可在另一台设备上继续对局。"
     },
-    "upcoming": [
-      {
-        "icon": "🌐",
-        "title": "浏览器游戏",
-        "text": "在我们的服务器上打开游戏。",
-        "href": GAME.browserUrl
-      },
-      {
-        "icon": "💬",
-        "title": "游戏截图",
-        "text": "地图、舰队操作与手机界面。",
-        "href": "#screenshots"
-      },
-      {
-        "icon": "🛒",
-        "title": "Android APK",
-        "text": "直接下载当前玩家客户端。",
-        "href": GAME.apkUrl
-      }
-    ],
     "footer": {
       "copyright": "© 2026 Averion · 浏览器与 Android",
       "soon": "Alpha · 持续开发中"
+    },
+    "gallery": {
+      "kicker": "游戏画面",
+      "h2": "Averion 游戏截图",
+      "sub": "查看电脑与手机上的星图和舰队指令。点击图片查看原图。",
+      "captions": [
+        "银河星图",
+        "舰队指令",
+        "手机星图"
+      ]
     }
   }
 };
