@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Production uses /about/. Local development uses the root by default.
+// Pages builds use the repository path. Local development defaults to the root.
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
