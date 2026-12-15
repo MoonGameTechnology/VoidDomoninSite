@@ -4,7 +4,7 @@
 
 - Играть в браузере — https://playaverion.com/
 - Скачать APK для Android — https://playaverion.com/downloads/android/player/latest.apk
-- Адрес сборки для GitHub Pages при включённой публикации — https://moongametechnology.github.io/VoidDomoninSite/
+- Сайт игры — https://playaverion.com/about/
 
 Все основные кнопки используют GAME из src/data.ts. Ссылка APK ведёт на player,
 как кнопка хаба игры. Это отдельный пакет от старого dev/alpha APK; пользователям
@@ -23,8 +23,8 @@ npm run build
 npm run preview
 ```
 
-CI проверяет lint и production build для PR. GitHub Pages публикует main через
-.github/workflows/deploy.yml. VITE_BASE задаёт префикс project-site.
+CI проверяет lint и сборку для /about/ при открытии PR и обновлении main.
+Для отдельной публикации через GitHub Pages оставлен ручной запуск deploy.yml.
 
 ## Источники содержания
 
@@ -72,9 +72,20 @@ docs/state.md, docs/readiness.md, data/factions.json, mobile/README.md.
 В галерее ниже размещены снимки из игры. Шрифты Manrope и IBM Plex Mono собираются локально.
 Смена языка обновляет заголовок и описание документа.
 
-При проверке сборки для Pages используйте тот же префикс, что и при публикации.
+Для проверки сборки перед публикацией на VPS используйте тот же префикс.
 
 ```sh
-VITE_BASE=/VoidDomoninSite/ npm run build
-npm run preview -- --base /VoidDomoninSite/
+VITE_BASE=/about/ npm run build
+npm run preview -- --base /about/
 ```
+
+## Публикация на VPS
+
+В конфигурации Caddy внутри блока сайта подключается `import /data/averion-landing/landing.caddy`.
+Файл [deploy/landing.caddy](deploy/landing.caddy) обрабатывает только путь `/about` и его содержимое на playaverion.com. Корневой адрес запускает игру.
+
+Для обновления соберите нужную ревизию main с `VITE_BASE=/about/`. Изолируйте каждый релиз в каталоге
+`/data/averion-landing/releases/<sha>/about/` в постоянном томе Caddy. Публикуйте только содержимое `dist/`.
+Переключите символическую ссылку `/data/averion-landing/current` на `releases/<sha>` атомарной заменой.
+Проверьте страницу, её ресурсы, переход в игру и загрузку APK. Для отката верните ссылку на предыдущий релиз.
+При обновлении статики перезапуск Caddy и игрового сервера не требуется.
