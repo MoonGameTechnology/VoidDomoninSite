@@ -1,0 +1,15 @@
+# Imported inside the game site block. The root contains only about/ with the static build.
+@averionLanding {
+    host playaverion.com
+    path /about /about/*
+}
+handle @averionLanding {
+    root * /data/averion-landing/current
+    header {
+        Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        Cache-Control "no-cache"
+    }
+    file_server
+}

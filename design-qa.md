@@ -1,34 +1,35 @@
-# Horizon redesign — visual QA
+# Averion · проверка сайта по макету 2
+
+**Материалы для сравнения**
+
+В [общем сравнении](review/averion-layout.jpg) выбранный макет сверху, снимки страницы в Chromium снизу. Исходная композиция и каждая пара занимают 1836 × 857 пикселей. Слева окно 1416 × 857, справа 411 × 857, между ними 9 пикселей. Размеры окон в CSS-пикселях, DPR 1, масштаб 100%. Русская версия, первая сцена, закрытые меню, конечное положение флагмана. Эталон взят в исходном разрешении до сжатия при отправке через телефон.
+
+В [сравнении деталей](review/averion-details.jpg) слева эталон, справа реализация. Отдельно проверены заголовок, подзаголовок, кнопки и подписи в обеих компоновках. [Проверка адаптивности](review/averion-responsive.jpg) показывает другие пропорции окна и обе дополнительные сцены.
+
+**Что исправлено**
+
+- [P2] При первой сверке на широком экране заголовок и кнопки были примерно на 48 px левее, чем в макете. В `src/showcase.css` центры этих групп смещены вправо на 3,45% при ширине от 1100 px, увеличены горизонтальные отступы кнопок. На повторном снимке середина надписи на x ≈ 757 px, кнопки начинаются около x = 419 px.
+- [P2] На телефоне 390 × 844 центральная обрезка широких иллюстраций скрывала нос корабля и лица участников переговоров. Через `picture` подключены два вертикальных изображения. На повторной проверке видны корабль целиком и оба собеседника.
+- [P2] При 844 × 390 обе ссылки уходили ниже первого экрана. В короткой альбомной компоновке шапка теперь занимает 44 px, сцены доступны из меню. Повторно проверены 568 × 320, 667 × 375 и 844 × 390. Виден весь блок действий.
+
+**Повторная сверка**
+
+- Шрифты. Отдельный белый логотип, Manrope для интерфейса и IBM Plex Mono для навигации по сценам и подписи. Китайский использует системную подстановку. Подзаголовок на ПК в одну строку, на телефоне в две.
+- Раскладка. На ПК кнопки стоят рядом, на телефоне в колонку. Первое действие начинается на высоте около 626 и 620 px соответственно. Между кнопками и картой нет наложения текста.
+- Цвета. Тёмная основа, мятный акцент на основном действии и активной сцене, бирюзовый контур APK. Клавиатурный фокус выделен.
+- Иллюстрации. Сохранены две области карты, маршрут и расположение планет. Для телефона скомпонована отдельная карта. Названия планет читаются. Изображения флагмана и логотипа с прозрачным фоном.
+- Текст. Проверены заголовок Averion, подпись, названия действий и разделов. Названия фракций сверены с локализациями игры. Снимки клиента в галерее на английском.
+
+**Проверки**
+
+- Установка из lock-файла, `npm run lint`, `VITE_BASE=/VoidDomoninSite/ npm run build`.
+- Chromium, локальная разработка и сборка с префиксом Pages. Для RU, EN и ZH проверены 17 размеров от 320 × 568 до 2560 × 1080, включая телефон в альбомной ориентации. Нет выхода кнопок за экран и горизонтальной прокрутки.
+- Проверены выбор языка и его сохранение, Escape, стрелки, навигация по разделам, загрузка снимков, движение флагмана и режим уменьшения движения. В эмуляции телефона 390 × 844, DPR 2, проверены свайп, меню сцен и переход к фракциям.
+- Для проверки действий кнопок использовались перехваченные ответы. Реальные ссылки игры и APK проверены отдельно запросами HEAD, обе вернули HTTP 200 и ожидаемые типы данных. Установка на Android не проверялась.
+- Ошибок страницы и консоли в итоговом прогоне нет.
+
+**Оставшиеся визуальные различия**
+
+[P3] Значок Android соответствует версии в Phosphor. Рисунок туманностей, мелкие границы секторов и свечение отличаются от эскиза. Открытых P0–P2 нет.
 
 final result: passed
-
-Source: /workspace/scratch/cd23e33b7057/upload/01-1000013631.png (1487 × 1058).
-Implementation: review/desktop.jpg (1353 × 929), review/mobile.jpg (browser capture containing a 390 × 844 CSS iframe).
-State: Russian, page top, dark theme. Source normalized proportionally to desktop capture width; bottom is cropped to viewport. No density scaling applied to implementation. Side-by-side evidence: review/comparison.jpg.
-
-## Findings and comparison history
-- Initial P1: background horizon was too high and the status note overlapped its bright edge. Regenerated the background using the exact source image, keeping the horizon lower and upper sky darker. Desktop recapture resolves contrast.
-- Initial P2: display font was too narrow. Replaced title font with a geometric sans fallback and adjusted tracking. Final title is broad, centered and readable.
-- Mobile P2: status note intersected the bright planet rim. Moved it above the vertically stacked actions. Final mobile screenshot verifies readability and no horizontal clipping.
-- No remaining actionable P0/P1/P2 findings in the checked views.
-
-## Required fidelity surfaces
-- Typography: broad white centered title; Cyrillic sans body and mono labels. Title is live accessible text. Decorative eclipse inside the reference O is not reproduced; minor P3 visual refinement.
-- Layout: full-bleed planet, centered hero, header links, rounded actions, thin section separator. Mobile stacks actions. Reference's secondary About action was deliberately changed to browser play per explicit user instruction; About remains in desktop navigation.
-- Colors: near-black teal, cyan primary action, pale text and muted supporting text; contrast issue corrected.
-- Imagery: generated dedicated background based on selected reference, supplied brand mark reused. WebP background ~106 KB. Minor star/terrain differences expected from regenerated artwork.
-- Copy: selected headline and tagline preserved; all three locales supported. Browser URLs updated to requested address; browser section no longer marked coming soon.
-
-## Verification
-- npm run build and npm run lint passed.
-- RU -> EN -> ZH -> RU checked through language menu; translated browser links present and point to requested URL.
-- Factions navigation reaches #factions.
-- APK href preserved from existing project. Actual APK download/install not performed.
-- Browser action uses requested URL, target=_blank and rel=noopener noreferrer. Activation checked; remote game runtime not verified.
-- Console checked: no observed application errors, only browser-extension metadata errors.
-- Desktop and 390px mobile browser captures visually inspected; mobile is iframe responsive verification, not real-device emulation.
-- Full comparison plus full-size desktop/mobile captures examined; text/actions readable without additional regional crops.
-
-## Follow-up polish
-- Optional custom eclipse wordmark asset to reproduce the decorative O.
-- The existing lower-section copy still describes multiplayer plans alongside an alpha test status; product availability was not independently audited.
