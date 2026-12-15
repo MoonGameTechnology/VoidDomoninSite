@@ -75,7 +75,7 @@ function Nav({ t, locale, onLocale }: { t: SiteContent; locale: Locale; onLocale
     <header className="nav">
       <a className="brand" href="#top">
         <img src={asset('brand/icon-small.png')} alt="" width={34} height={34} />
-        <span>VOID <b>DOMINION</b></span>
+        <span>{GAME.name.toUpperCase()}</span>
       </a>
       <nav className="nav-links">
         <a href="#features">{HORIZON[locale].about}</a>
@@ -215,19 +215,17 @@ function Hero({ t, locale }: { t: SiteContent; locale: Locale }) {
           <div className="bridge-reticle bridge-reticle--right"><span>03 +</span><i /><span>07 −</span></div>
         </div>
         <div className="hero-inner">
-          <div className="bridge-topline"><span className="bridge-station"><i aria-hidden="true" />{bridge.station}</span><span>VD — 001</span></div>
+          <div className="bridge-topline"><span className="bridge-station"><i aria-hidden="true" />{bridge.station}</span><span>AV — 001</span></div>
           <div className="bridge-glass" aria-hidden="true"><i /><i /><i /><i /></div>
           <p className="eyebrow">{t.hero.eyebrow}</p>
           <div className="hero-title-wrap">
-            <h1 className="hero-title" aria-label="VOID DOMINION">
+            <h1 className="hero-title" aria-label={GAME.name}>
               <span className="hero-title__letters" aria-hidden="true">
-                {['VOID', 'DOMINION'].map((word, wordIndex) => (
-                  <span className="hero-word" key={word}>
-                    {word.split('').map((letter, index) => (
-                      <span className="hero-letter" data-letter={letter} style={{ '--letter-index': index + wordIndex * 4 } as CSSProperties} key={`${letter}-${index}`}>{letter}</span>
-                    ))}
-                  </span>
-                ))}
+                <span className="hero-word">
+                  {GAME.name.toUpperCase().split('').map((letter, index) => (
+                    <span className="hero-letter" data-letter={letter} style={{ '--letter-index': index } as CSSProperties} key={`${letter}-${index}`}>{letter}</span>
+                  ))}
+                </span>
               </span>
             </h1>
           </div>
@@ -244,7 +242,7 @@ function Hero({ t, locale }: { t: SiteContent; locale: Locale }) {
         <div className="bridge-projector" aria-hidden="true"><span className="projection-beam" /><span className="projection-ring" /><span className="projection-core" /></div>
         <div className="bridge-lower">
           <a className="briefing-link" href="#features"><span>{bridge.briefing}</span><ArrowDown size={18} aria-hidden /></a>
-          <span className="bridge-caption" aria-hidden="true">VOID DOMINION / COMMAND INTERFACE</span>
+          <span className="bridge-caption" aria-hidden="true">{GAME.name.toUpperCase()} / COMMAND INTERFACE</span>
         </div>
         <button className="motion-toggle" type="button" onClick={() => setPaused(value => !value)} aria-label={motionLabel} title={motionLabel} aria-pressed={paused}>
           {paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}<span>{bridge.motion}</span>
@@ -401,7 +399,7 @@ function Footer({ t }: { t: SiteContent }) {
     <footer className="footer">
       <div className="footer-brand">
         <img src={asset('brand/icon-small.png')} alt="" width={26} height={26} />
-        <span>VOID DOMINION</span>
+        <span>{GAME.name.toUpperCase()}</span>
       </div>
       <p>{t.footer.copyright}</p>
       <span className="footer-soon">{t.footer.soon}</span>

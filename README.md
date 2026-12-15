@@ -1,11 +1,10 @@
-# Void Dominion — сайт игры
+# Averion — сайт игры
 
 Лендинг на React, TypeScript и Vite с локализациями RU/EN/ZH.
-Название игры сохранено до отдельного решения о переименовании.
 
-- Игра на сервере: https://77-221-140-87.sslip.io/
-- Игровой Android APK: https://77-221-140-87.sslip.io/downloads/android/player/latest.apk
-- Лендинг на GitHub Pages: https://moongametechnology.github.io/VoidDomoninSite/
+- Играть в браузере — https://playaverion.com/
+- Скачать APK для Android — https://playaverion.com/downloads/android/player/latest.apk
+- Адрес сборки для GitHub Pages при включённой публикации — https://moongametechnology.github.io/VoidDomoninSite/
 
 Все основные кнопки используют GAME из src/data.ts. Ссылка APK ведёт на player,
 как кнопка хаба игры. Это отдельный пакет от старого dev/alpha APK; пользователям

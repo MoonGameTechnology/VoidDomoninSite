@@ -1,10 +1,10 @@
 export type Locale = 'ru' | 'en' | 'zh';
 
 export const GAME = {
-  name: 'Void Dominion',
+  name: 'Averion',
   apkUrl:
-    'https://77-221-140-87.sslip.io/downloads/android/player/latest.apk',
-  browserUrl: 'https://77-221-140-87.sslip.io/',
+    'https://playaverion.com/downloads/android/player/latest.apk',
+  browserUrl: 'https://playaverion.com/',
 };
 
 export interface Feature {
@@ -61,8 +61,8 @@ export interface SiteContent {
 export const CONTENT: Record<Locale, SiteContent> = {
   "ru": {
     "meta": {
-      "title": "Void Dominion — космическая стратегия онлайн",
-      "description": "Развивайте миры, командуйте флотами и заключайте союзы в Void Dominion. Galactic War, корпорации и PvE-кампания Sector Zero. Играйте на сервере в браузере или скачайте APK для Android."
+      "title": "Averion — космическая стратегия онлайн",
+      "description": "Развивайте планеты, командуйте флотами и заключайте союзы в Averion. Начните партию в браузере и продолжите на Android."
     },
     "nav": {
       "features": "Об игре",
@@ -100,7 +100,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       "head": {
         "kicker": "Об игре",
         "h2": "Империя складывается из ваших решений",
-        "sub": "Void Dominion объединяет войну за галактику, развитие командира и отдельную кампанию против Роя. Проект находится в альфе и продолжает развиваться."
+        "sub": "Averion объединяет войну за галактику, развитие командира и отдельную кампанию против Роя. Проект находится в альфе и продолжает развиваться."
       },
       "items": [
         {
@@ -190,14 +190,14 @@ export const CONTENT: Record<Locale, SiteContent> = {
       }
     ],
     "footer": {
-      "copyright": "© 2026 Void Dominion · Браузер и Android",
+      "copyright": "© 2026 Averion · Браузер и Android",
       "soon": "Альфа · Игра развивается"
     }
   },
   "en": {
     "meta": {
-      "title": "Void Dominion — online space strategy",
-      "description": "Develop worlds, command fleets and forge alliances in Void Dominion. Galactic War, corporations and the Sector Zero PvE campaign. Play on our server in your browser or download the Android APK."
+      "title": "Averion — online space strategy",
+      "description": "Develop planets, command fleets and form alliances in Averion. Start a match in your browser and continue on Android."
     },
     "nav": {
       "features": "About",
@@ -235,7 +235,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       "head": {
         "kicker": "About the game",
         "h2": "An empire built on your decisions",
-        "sub": "Void Dominion brings together galactic warfare, commander progression and a separate campaign against the Swarm. The game is in alpha and continues to evolve."
+        "sub": "Averion brings together galactic warfare, commander progression and a separate campaign against the Swarm. The game is in alpha and continues to evolve."
       },
       "items": [
         {
@@ -325,14 +325,14 @@ export const CONTENT: Record<Locale, SiteContent> = {
       }
     ],
     "footer": {
-      "copyright": "© 2026 Void Dominion · Browser and Android",
+      "copyright": "© 2026 Averion · Browser and Android",
       "soon": "Alpha · In active development"
     }
   },
   "zh": {
     "meta": {
-      "title": "Void Dominion — 在线太空战略游戏",
-      "description": "发展星球、指挥舰队、建立联盟。体验 Galactic War、军团与 Sector Zero PvE 战役。在浏览器中连接我们的服务器，或下载 Android APK。"
+      "title": "Averion — 在线太空战略游戏",
+      "description": "在 Averion 中发展星球、指挥舰队、建立联盟。在浏览器中开始对局，随时在 Android 上继续。"
     },
     "nav": {
       "features": "关于游戏",
@@ -370,7 +370,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       "head": {
         "kicker": "关于游戏",
         "h2": "每一次决策，塑造你的帝国",
-        "sub": "Void Dominion 将银河战争、指挥官成长与对抗虫群的独立战役结合在一起。游戏处于 Alpha 阶段，仍在持续开发。"
+        "sub": "Averion 将银河战争、指挥官成长与对抗虫群的独立战役结合在一起。游戏处于 Alpha 阶段，仍在持续开发。"
       },
       "items": [
         {
@@ -460,7 +460,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
       }
     ],
     "footer": {
-      "copyright": "© 2026 Void Dominion · 浏览器与 Android",
+      "copyright": "© 2026 Averion · 浏览器与 Android",
       "soon": "Alpha · 持续开发中"
     }
   }
